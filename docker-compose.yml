@@ -1,0 +1,15 @@
+services:
+  threat-service:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ADDR: ":8080"
+      DB_PATH: /data/threats.db
+      # Set API_KEY in your shell to enable authentication.
+      API_KEY: "${API_KEY:-}"
+    volumes:
+      - threat-data:/data
+    restart: unless-stopped
+volumes:
+  threat-data:
